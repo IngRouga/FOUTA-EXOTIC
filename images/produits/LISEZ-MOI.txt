@@ -6,3 +6,5 @@ epices, riz-parfume, mayonnaise-bama, pate-arachide, arachide, nido, quaker,
 farine-manioc, farine-mais, fecule, farine-mil
 Exemple : images/produits/gombo.jpg
 Sans photo, une vignette colorée s'affiche automatiquement.
+thiacry-mil, thiere-lalo-mil, gari-blanc (déjà ajoutées)
+haricots-blancs, niebe (déjà ajoutées)
