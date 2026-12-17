@@ -143,7 +143,7 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .block-head h2::after{content:"";position:absolute;left:0;bottom:-2px;width:70px;height:2px;background:var(--green)}
 
 /* category tiles */
-.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .cat{border:1px solid var(--line);border-radius:var(--radius);padding:18px 12px;text-align:center;transition:border-color .2s,box-shadow .2s;background:#fff}
 .cat:hover{border-color:var(--green);box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .cat .ci{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--green-l);color:var(--green)}
@@ -346,7 +346,7 @@ footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
     <button class="burger" id="burger" aria-label="Menu">☰</button>
     <a href="#" class="logo" data-home aria-label="Fouta Exotic – accueil"><img src="images/logo-fouta-exotic.png" alt="Fouta Exotic – Voyage aux pays des saveurs" width="133" height="84"></a>
     <form class="search" id="searchForm">
-      <input id="q" type="search" placeholder="Rechercher un produit : attiéké, thiof, igname…" autocomplete="off">
+      <input id="q" type="search" placeholder="Rechercher un produit : attiéké, gari, Nido…" autocomplete="off">
       <button type="submit" aria-label="Rechercher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     </form>
     <div class="hdr-actions">
@@ -425,7 +425,7 @@ footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
 <section class="block">
   <div class="container seo">
     <h2>Fouta Exotic, votre épicerie africaine et exotique à Toulouse</h2>
-    <p>Fouta Exotic vous propose les produits d'Afrique de l'Ouest, d'Afrique centrale et des Antilles : gombo, igname, manioc, banane plantain, piment antillais, feuilles de manioc et de patate, pondou, thiacry et thière lalo de mil, gari, haricots blancs, niébé, poissons (thiof, capitaine, tilapia, chinchard, maquereaux, poisson chat), poulet fumé, attiéké, farines de manioc, de maïs et de mil, pâte d'arachide, riz parfumé et épices. Commandez sur WhatsApp et récupérez votre commande en boutique, avenue de Muret à Toulouse. Fouta Exotic propose aussi un service de transfert d'argent.</p>
+    <p>Fouta Exotic vous propose les produits d'Afrique de l'Ouest, d'Afrique centrale et des Antilles : attiéké, gari, foufou (farine de manioc), thiacry et thière lalo de mil, farine de maïs, niébé, haricots blancs, riz étuvé, sauce graine, pâte d'arachide Dakatine, lait Nido, pâte de piment antillais, thé Starling, mayonnaise Bama et bien d'autres produits en boutique. Commandez sur WhatsApp et récupérez votre commande en boutique, avenue de Muret à Toulouse. Fouta Exotic propose aussi un service de transfert d'argent.</p>
   </div>
 </section>
 
@@ -526,7 +526,15 @@ const CATS = {
 /* ========================================================= */
 /* Produits qui ont déjà une photo dans images/produits/ (affichés en premier) */
 const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh","pate-arachide","nido","pate-piment-antillais","the-starling-menthe","attieke","mayonnaise-bama"];
-const PRODUCTS = PRODUCTS_RAW.map(([name,cat,unit,price,img,desc],i)=>({id:i,name,cat,unit,price,img,desc:desc||"",photo:PHOTOS.includes(img)?1:0}));
+/* true = n'afficher que les produits qui ont une photo (les autres restent ici, masqués).
+   Pour faire réapparaître un produit : ajoutez sa photo puis son nom de fichier dans PHOTOS. */
+const SHOW_ONLY_PHOTOS = true;
+const PRODUCTS = PRODUCTS_RAW
+  .map(([name,cat,unit,price,img,desc])=>({name,cat,unit,price,img,desc:desc||"",photo:PHOTOS.includes(img)?1:0}))
+  .filter(p=>!SHOW_ONLY_PHOTOS||p.photo)
+  .map((p,i)=>({...p,id:i}));
+/* masquer les rayons vides */
+Object.keys(CATS).forEach(k=>{if(!PRODUCTS.some(p=>p.cat===k))delete CATS[k]});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
@@ -546,8 +554,9 @@ function buyNow(p,q){
 }
 
 /* --- panier --- */
-let cart=ls.get('fouta-cart')||{};
-const saveCart=()=>{ls.set('fouta-cart',cart);updateCart()};
+let cart=ls.get('fouta-cart-v2')||{};
+Object.keys(cart).forEach(id=>{if(!PRODUCTS[id])delete cart[id]});
+const saveCart=()=>{ls.set('fouta-cart-v2',cart);updateCart()};
 function addToCart(p,q){cart[p.id]=(cart[p.id]||0)+q;saveCart();toast(`${p.name} ×${q} ajouté au panier`)}
 function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS[id].price*q,0)}
 function updateCart(){
@@ -639,9 +648,9 @@ function home(){
   $('#app').innerHTML=`
   <section class="hero"><div class="container hero-grid">
     <div class="slider" id="slider">
-      <div class="slide s1 on"><div class="deco"></div><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Les produits du pays, près de chez vous</h2><p>Igname, manioc, gombo, plantain, attiéké, farines et épices.</p><div><a class="btn btn-white" href="#c=frais">Voir les produits frais</a></div></div>
+      <div class="slide s1 on"><div class="deco"></div><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Les produits du pays, près de chez vous</h2><p>Attiéké, gari, foufou, thiacry, sauce graine, niébé et bien plus.</p><div><a class="btn btn-white" href="#c=all">Voir tous les produits</a></div></div>
       <div class="slide s2"><div class="deco"></div><div class="kicker">Commande simple</div><h2>Choisissez, cliquez, commandez sur WhatsApp</h2><p>Pas de compte à créer, pas de paiement en ligne. Vous réglez en boutique.</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
-      <div class="slide s3"><div class="deco"></div><div class="kicker">Poissons & viandes</div><h2>Thiof, capitaine, tilapia, poulet fumé</h2><p>Les incontournables pour vos plats africains et antillais.</p><div><a class="btn btn-white" href="#c=poisson">Voir les poissons</a></div></div>
+      <div class="slide s3"><div class="deco"></div><div class="kicker">Farines & féculents</div><h2>Thiacry, thière lalo, gari, foufou</h2><p>Les incontournables pour vos plats africains.</p><div><a class="btn btn-white" href="#c=farine">Voir les farines</a></div></div>
       <div class="dots" id="dots"><button class="on"></button><button></button><button></button></div>
     </div>
     <div class="side-banners">
