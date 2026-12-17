@@ -493,10 +493,10 @@ const PRODUCTS_RAW = [
   ["Peau de bœuf","viande","1 kg",7.50,"peau-boeuf"],
   ["Riz long étuvé Riz du Monde","epicerie","1 kg",2.50,"riz-long-etuve","Riz long étuvé de qualité supérieure, Easy Cook : ne colle pas. Paquet de 1 kg."],
   ["Sauce graine Ghana Fresh (crème de noix de palme)","epicerie","boîte",3.50,"sauce-graine-ghana-fresh","Concentré de crème de noix de palme (palmnut cream), qualité premium. La base de la sauce graine."],
-  ["Attiéké","epicerie","1 kg",4.50,"attieke"],
+  ["Attiéké Marguerite","epicerie","500 g",4.50,"attieke","Couscous de manioc, saveur typique de l'Afrique, préparation rapide. Boîte de 500 g."],
   ["Épices","epicerie","sachet",2.00,"epices"],
   ["Riz parfumé","epicerie","5 kg",12.90,"riz-parfume"],
-  ["Mayonnaise Bama","epicerie","470 g",4.20,"mayonnaise-bama"],
+  ["Mayonnaise Bama au citron","epicerie","887 ml",4.20,"mayonnaise-bama","Real mayonnaise with a dash of lemon. Pot de 887 ml (30 fl. oz)."],
   ["Pâte d'arachide Dakatine","epicerie","boîte",4.50,"pate-arachide","Pâte d'arachide l'Originale, depuis 1952. Source de protéines, sans sucres ajoutés. Pour le mafé et la sauce arachide."],
   ["Arachide","epicerie","500 g",3.00,"arachide"],
   ["Lait en poudre Nido Nestlé","epicerie","900 g",6.90,"nido","Lait entier en poudre instantané. Boîte de 900 g."],
@@ -525,7 +525,7 @@ const CATS = {
 
 /* ========================================================= */
 /* Produits qui ont déjà une photo dans images/produits/ (affichés en premier) */
-const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh","pate-arachide","nido","pate-piment-antillais","the-starling-menthe"];
+const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh","pate-arachide","nido","pate-piment-antillais","the-starling-menthe","attieke","mayonnaise-bama"];
 const PRODUCTS = PRODUCTS_RAW.map(([name,cat,unit,price,img,desc],i)=>({id:i,name,cat,unit,price,img,desc:desc||"",photo:PHOTOS.includes(img)?1:0}));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
