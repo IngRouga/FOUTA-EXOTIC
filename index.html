@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fouta Exotic – Épicerie africaine et exotique à Toulouse | Commande WhatsApp & transfert d'argent</title>
 <meta name="description" content="Fouta Exotic, épicerie africaine et exotique à Toulouse (151 Av. de Muret) : gombo, igname, manioc, attiéké, thiof, tilapia, poulet fumé, farines, épices. Commandez sur WhatsApp. Service de transfert d'argent.">
-<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
+<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
 <meta name="theme-color" content="#4D591E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fouta Exotic – Voyage aux pays des saveurs">
@@ -491,6 +491,7 @@ const PRODUCTS_RAW = [
   ["Cuisse de poulet","viande","1 kg",4.90,"cuisse-poulet"],
   ["Poulet fumé","viande","la pièce",9.90,"poulet-fume"],
   ["Peau de bœuf","viande","1 kg",7.50,"peau-boeuf"],
+  ["Riz long étuvé Riz du Monde","epicerie","1 kg",2.50,"riz-long-etuve","Riz long étuvé de qualité supérieure, Easy Cook : ne colle pas. Paquet de 1 kg."],
   ["Attiéké","epicerie","1 kg",4.50,"attieke"],
   ["Épices","epicerie","sachet",2.00,"epices"],
   ["Riz parfumé","epicerie","5 kg",12.90,"riz-parfume"],
@@ -520,7 +521,9 @@ const CATS = {
 };
 
 /* ========================================================= */
-const PRODUCTS = PRODUCTS_RAW.map(([name,cat,unit,price,img,desc],i)=>({id:i,name,cat,unit,price,img,desc:desc||""}));
+/* Produits qui ont déjà une photo dans images/produits/ (affichés en premier) */
+const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve"];
+const PRODUCTS = PRODUCTS_RAW.map(([name,cat,unit,price,img,desc],i)=>({id:i,name,cat,unit,price,img,desc:desc||"",photo:PHOTOS.includes(img)?1:0}));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
@@ -661,7 +664,7 @@ function home(){
   ${Object.entries(CATS).map(([k,c])=>`
   <section class="block"><div class="container">
     <div class="block-head"><h2>${c.label}</h2><a class="link" href="#c=${k}">Voir tout →</a></div>
-    <div class="row">${PRODUCTS.filter(p=>p.cat===k).slice(0,5).map(card).join('')}</div>
+    <div class="row">${PRODUCTS.filter(p=>p.cat===k).sort((a,b)=>(b.photo-a.photo)||(a.id-b.id)).slice(0,5).map(card).join('')}</div>
   </div></section>`).join('')}`;
   bindCards();bindWa();bindGo();slider();
 }
@@ -670,14 +673,14 @@ function list(cat,query){
   const title=query?`Résultats pour « ${query} »`:cat?CATS[cat].label:'Tous les produits';
   $('#app').innerHTML=`<section class="block"><div class="container">
     <div class="view-head"><div><div class="crumb"><a href="#">Accueil</a> / ${title}</div><h1>${title}</h1></div>
-      <label class="sort">Trier : <select id="sort"><option value="az">Nom A → Z</option><option value="up">Prix croissant</option><option value="down">Prix décroissant</option></select></label></div>
+      <label class="sort">Trier : <select id="sort"><option value="reco">Recommandés</option><option value="az">Nom A → Z</option><option value="up">Prix croissant</option><option value="down">Prix décroissant</option></select></label></div>
     <div class="layout">
       <aside class="side"><h3>Rayons</h3><a href="#c=all" class="${!cat&&!query?'on':''}">Tous les produits <span>${PRODUCTS.length}</span></a>
         ${Object.entries(CATS).map(([k,c])=>`<a href="#c=${k}" class="${cat===k?'on':''}">${c.label} <span>${count(k)}</span></a>`).join('')}</aside>
       <div><div class="grid" id="grid"></div></div>
     </div></div></section>`;
   const draw=()=>{
-    const s=$('#sort').value, arr=[...items].sort((a,b)=>s==='up'?a.price-b.price:s==='down'?b.price-a.price:a.name.localeCompare(b.name,'fr'));
+    const s=$('#sort').value, arr=[...items].sort((a,b)=>s==='reco'?(b.photo-a.photo)||(a.id-b.id):s==='up'?a.price-b.price:s==='down'?b.price-a.price:a.name.localeCompare(b.name,'fr'));
     $('#grid').innerHTML=arr.length?arr.map(card).join(''):`<div class="empty">Aucun produit trouvé. <a class="link" data-wa="Bonjour Fouta Exotic, avez-vous : ${query||''} ?" target="_blank" rel="noopener">Demandez-nous sur WhatsApp</a></div>`;
     bindCards($('#grid'));bindWa();
   };
