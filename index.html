@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fouta Exotic – Épicerie africaine et exotique à Toulouse | Commande WhatsApp & transfert d'argent</title>
 <meta name="description" content="Fouta Exotic, épicerie africaine et exotique à Toulouse (151 Av. de Muret) : gombo, igname, manioc, attiéké, thiof, tilapia, poulet fumé, farines, épices. Commandez sur WhatsApp. Service de transfert d'argent.">
-<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, sauce graine Toulouse, noix de palme Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
+<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, sauce graine Toulouse, Dakatine Toulouse, thé Starling Toulouse, noix de palme Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
 <meta name="theme-color" content="#4D591E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fouta Exotic – Voyage aux pays des saveurs">
@@ -166,7 +166,7 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .card:hover .qv{opacity:1;transform:translate(-50%,0)}
 .pbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pcat{font-size:12px;color:var(--muted)}
-.pname{font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer;min-height:38px}
+.pname{font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pname:hover{color:var(--green)}
 .price{font-size:18px;font-weight:700;color:var(--brown)}
 .price small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:4px}
@@ -497,9 +497,11 @@ const PRODUCTS_RAW = [
   ["Épices","epicerie","sachet",2.00,"epices"],
   ["Riz parfumé","epicerie","5 kg",12.90,"riz-parfume"],
   ["Mayonnaise Bama","epicerie","470 g",4.20,"mayonnaise-bama"],
-  ["Pâte d'arachide","epicerie","500 g",4.50,"pate-arachide"],
+  ["Pâte d'arachide Dakatine","epicerie","boîte",4.50,"pate-arachide","Pâte d'arachide l'Originale, depuis 1952. Source de protéines, sans sucres ajoutés. Pour le mafé et la sauce arachide."],
   ["Arachide","epicerie","500 g",3.00,"arachide"],
-  ["Lait Nido","epicerie","400 g",6.90,"nido"],
+  ["Lait en poudre Nido Nestlé","epicerie","900 g",6.90,"nido","Lait entier en poudre instantané. Boîte de 900 g."],
+  ["Pâte de piment antillais","epicerie","150 g",3.50,"pate-piment-antillais","Pâte de piment antillais pimentée. Ingrédients : piment antillais, sel, huile. Pot de 150 g."],
+  ["Thé Starling vert menthe","epicerie","pot",4.50,"the-starling-menthe","Boisson instantanée saveur thé vert menthe naturel, à boire chaud ou froid. Permet d'obtenir 4 litres de boisson."],
   ["Quaker","epicerie","500 g",3.20,"quaker"],
   ["Thiacry de mil Magik","farine","400 g",3.50,"thiacry-mil","Graines de mil. Origine Sénégal. Cuire à la vapeur 20 à 25 minutes."],
   ["Thière Lalo de mil Magik","farine","500 g",4.00,"thiere-lalo-mil","80 % mil, 20 % grains de baobab. Origine Sénégal. Cuire à la vapeur 25 minutes."],
@@ -523,7 +525,7 @@ const CATS = {
 
 /* ========================================================= */
 /* Produits qui ont déjà une photo dans images/produits/ (affichés en premier) */
-const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh"];
+const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh","pate-arachide","nido","pate-piment-antillais","the-starling-menthe"];
 const PRODUCTS = PRODUCTS_RAW.map(([name,cat,unit,price,img,desc],i)=>({id:i,name,cat,unit,price,img,desc:desc||"",photo:PHOTOS.includes(img)?1:0}));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
