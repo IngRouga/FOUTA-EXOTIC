@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fouta Exotic – Épicerie africaine et exotique à Toulouse | Commande WhatsApp & transfert d'argent</title>
 <meta name="description" content="Fouta Exotic, épicerie africaine et exotique à Toulouse (151 Av. de Muret) : gombo, igname, manioc, attiéké, thiof, tilapia, poulet fumé, farines, épices. Commandez sur WhatsApp. Service de transfert d'argent.">
-<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, sauce graine Toulouse, Dakatine Toulouse, thé Starling Toulouse, noix de palme Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
+<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, sauce graine Toulouse, Dakatine Toulouse, thé Starling Toulouse, noix de palme Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse, Ria Toulouse">
 <meta name="theme-color" content="#4D591E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fouta Exotic – Voyage aux pays des saveurs">
@@ -106,9 +106,15 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .slide p{margin:12px 0 22px;max-width:460px;opacity:.92}
 .slide .deco{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08)}
 .slide .deco::after{content:"";position:absolute;inset:50px;border-radius:50%;background:rgba(255,255,255,.08)}
-.s1{background:linear-gradient(110deg,#4D591E 0%,#7C8524 100%)}
-.s2{background:linear-gradient(110deg,#A3620F 0%,#E8873A 100%)}
-.s3{background:linear-gradient(110deg,#1E3557 0%,#2E5482 100%)}
+.slide{background-size:cover;background-repeat:no-repeat}
+.slide .deco{display:none}
+.slide{padding-bottom:64px!important}
+.slider{min-height:380px}
+.slide h2,.slide p,.slide .kicker{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.s1{background-image:linear-gradient(90deg,rgba(43,52,16,.92) 0%,rgba(43,52,16,.7) 45%,rgba(43,52,16,.1) 100%),url(images/boutique-rayons.jpg);background-position:center,center}
+.s2{background-image:linear-gradient(90deg,rgba(110,62,8,.92) 0%,rgba(110,62,8,.7) 45%,rgba(110,62,8,.1) 100%),url(images/boutique-interieur.jpg);background-position:center,center 35%}
+.s3{background-image:linear-gradient(90deg,rgba(30,53,87,.94) 0%,rgba(30,53,87,.72) 45%,rgba(30,53,87,.1) 100%),url(images/ria-transfert.jpg);background-position:center,center 40%}
+@media(max-width:680px){.s1,.s2,.s3{background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7)),var(--img)}}
 .dots{position:absolute;left:48px;bottom:20px;display:flex;gap:8px;z-index:2}
 .dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.5);transition:width .3s}
 .dots button.on{width:26px;background:#fff}
@@ -319,7 +325,7 @@ footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
   .nav{display:none}
   .row,.grid{grid-template-columns:1fr 1fr;gap:10px}
   .cats{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 6px}.cat .ci{width:48px;height:48px}.cat b{font-size:12.5px}
-  .slide{padding:30px 24px}.dots{left:24px}.slider{min-height:300px}
+  .slide{padding:30px 24px}.dots{left:24px}.slider{min-height:340px}
   .pbody{padding:10px}.pname{font-size:13.5px}.price{font-size:16px}
   .pactions{grid-template-columns:1fr}.add-ic{width:100%;height:36px}
   .qty button{width:30px}.qty input{width:32px}
@@ -383,6 +389,7 @@ footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
       <h2>Service de transfert d'argent</h2>
       <p>Envoyez de l'argent à vos proches directement depuis la boutique. Indiquez le pays et le montant, nous vous répondons sur WhatsApp avec les conditions.</p>
       <ul>
+        <li>Service Ria Money Transfer</li>
         <li>En boutique, 151 avenue de Muret</li>
         <li>Renseignements avant de vous déplacer</li>
         <li>Frais et délais confirmés par la boutique</li>
@@ -649,9 +656,9 @@ function home(){
   $('#app').innerHTML=`
   <section class="hero"><div class="container hero-grid">
     <div class="slider" id="slider">
-      <div class="slide s1 on"><div class="deco"></div><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Les produits du pays, près de chez vous</h2><p>Attiéké, gari, foufou, thiacry, sauce graine, niébé et bien plus.</p><div><a class="btn btn-white" href="#c=all">Voir tous les produits</a></div></div>
-      <div class="slide s2"><div class="deco"></div><div class="kicker">Commande simple</div><h2>Choisissez, cliquez, commandez sur WhatsApp</h2><p>Pas de compte à créer, pas de paiement en ligne. Vous réglez en boutique.</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
-      <div class="slide s3"><div class="deco"></div><div class="kicker">Farines & féculents</div><h2>Thiacry, thière lalo, gari, foufou</h2><p>Les incontournables pour vos plats africains.</p><div><a class="btn btn-white" href="#c=farine">Voir les farines</a></div></div>
+      <div class="slide s1 on" style="--img:url(images/boutique-rayons.jpg)"><div class="deco"></div><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Les produits du pays, près de chez vous</h2><p>Attiéké, gari, foufou, thiacry, sauce graine, niébé et bien plus.</p><div><a class="btn btn-white" href="#c=all">Voir tous les produits</a></div></div>
+      <div class="slide s2" style="--img:url(images/boutique-interieur.jpg)"><div class="deco"></div><div class="kicker">Commande simple</div><h2>Choisissez, cliquez, commandez sur WhatsApp</h2><p>Pas de compte à créer, pas de paiement en ligne. Vous réglez en boutique.</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
+      <div class="slide s3" style="--img:url(images/ria-transfert.jpg)"><div class="deco"></div><div class="kicker">Transfert d'argent</div><h2>Envoyez de l'argent avec Ria Money Transfer</h2><p>Disponible directement en boutique, 151 avenue de Muret. Renseignez-vous sur WhatsApp.</p><div><a class="btn btn-white" href="#transfert" data-go="transfert">Faire une demande</a></div></div>
       <div class="dots" id="dots"><button class="on"></button><button></button><button></button></div>
     </div>
     <div class="side-banners">
