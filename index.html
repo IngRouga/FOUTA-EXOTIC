@@ -749,14 +749,24 @@ $('#tfForm').onsubmit=e=>{e.preventDefault();const pays=$('#tfPays').value;if(!p
 
 /* =========================================================
    AVIS CLIENTS — ajoutez les vrais avis ici
-   Format : {nom:"Prénom N.", note:5, texte:"...", date:"Nov. 2026"}
+   Format : {nom:"Prénom N.", note:5, texte:"..."}
    Tant que la liste est vide, des cases « Avis à venir » s'affichent.
    ========================================================= */
-const REVIEWS = [];
+const REVIEWS = [
+  {nom:"Les Ly'", note:5, texte:"Super épicerie, les produits sont de qualité, on trouve pratiquement tout ; des produits frais, produits africains… On peut également faire du transfert d'argent via MoneyGram ou RIA, service et gérant au top, je recommande."},
+  {nom:"Amadou B.", note:5, texte:"Épicerie très bien achalandée, on y trouve de tout, rapport qualité prix intéressant. Patron et vendeuses sympa. Je recommande vivement."},
+  {nom:"J. E.", note:5, texte:"Très bonne épicerie exotique avec un large choix de produits africains et asiatiques. Je recommande ce magasin."},
+  {nom:"Ousman K.", note:5, texte:"Let's encourage more people to reach out to the people there because they're one of the best stores in Toulouse at the moment. They are very good and lovely with customers."},
+  {nom:"Quierzy V.", note:5, texte:"Épicerie où les personnes sont aimables. Elle fait aussi relais colis avec des horaires élargis, donc bien pratique."},
+  {nom:"Tad J.", note:5, texte:"Des produits frais de bonne qualité, je recommande."},
+  {nom:"Rahima B.", note:5, texte:"Épicerie agréable, grand choix de produits asiatiques et africains. À recommander."},
+  {nom:"Alhassane D.", note:5, texte:"Beaucoup de choix sur les produits de qualité, je recommande vivement."},
+  {nom:"Boubacar S.", note:5, texte:"Très accueillant et on trouve toujours son bonheur."}
+];
 
 (function(){
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const items=REVIEWS.length?REVIEWS.map(r=>`<div class="rv"><div class="stars">${'★'.repeat(r.note||5)}${'☆'.repeat(5-(r.note||5))}</div><p>« ${esc(r.texte)} »</p><div class="who"><span class="av">${esc(r.nom[0])}</span><div><b>${esc(r.nom)}</b><small>${esc(r.date||'Client Fouta')}</small></div></div></div>`)
+  const items=REVIEWS.length?REVIEWS.map(r=>`<div class="rv"><div class="stars">${'★'.repeat(r.note||5)}${'☆'.repeat(5-(r.note||5))}</div><p>« ${esc(r.texte)} »</p><div class="who"><span class="av">${esc(r.nom[0])}</span><div><b>${esc(r.nom)}</b><small>Avis Google</small></div></div></div>`)
     :Array.from({length:4},()=>`<div class="rv ph"><div class="stars">☆☆☆☆☆</div><p>Avis à venir.</p><div class="who"><span class="av">?</span><div><b>Client Fouta Exotic</b><small>Bientôt disponible</small></div></div></div>`);
   let list=items; while(list.length<6) list=list.concat(items);
   $('#rvTrack').innerHTML=list.join('')+list.join('');
