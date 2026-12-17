@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fouta – Épicerie africaine et exotique à Toulouse | Commande WhatsApp & transfert d'argent</title>
-<meta name="description" content="Fouta, épicerie africaine et exotique à Toulouse (151 Av. de Muret) : gombo, igname, manioc, attiéké, thiof, tilapia, poulet fumé, farines, épices. Commandez sur WhatsApp. Service de transfert d'argent.">
+<title>Fouta Exotic – Épicerie africaine et exotique à Toulouse | Commande WhatsApp & transfert d'argent</title>
+<meta name="description" content="Fouta Exotic, épicerie africaine et exotique à Toulouse (151 Av. de Muret) : gombo, igname, manioc, attiéké, thiof, tilapia, poulet fumé, farines, épices. Commandez sur WhatsApp. Service de transfert d'argent.">
 <meta name="keywords" content="épicerie africaine Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
-<meta name="theme-color" content="#1E7B3C">
+<meta name="theme-color" content="#4D591E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fouta – Épicerie africaine et exotique à Toulouse">
+<meta property="og:title" content="Fouta Exotic – Voyage aux pays des saveurs">
+<meta property="og:image" content="images/og-fouta-exotic.jpg">
 <meta property="og:description" content="Produits frais, poissons, viandes, farines et épicerie africaine. Commande sur WhatsApp et transfert d'argent.">
 <meta property="og:locale" content="fr_FR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E7B3C'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Arial' font-size='36' font-weight='700' fill='%23fff' dominant-baseline='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,7 +22,9 @@
 {
   "@context": "https://schema.org",
   "@type": "GroceryStore",
-  "name": "Fouta – Épicerie africaine et exotique",
+  "name": "Fouta Exotic",
+  "slogan": "Voyage aux pays des saveurs",
+  "logo": "images/logo-fouta-exotic.png",
   "description": "Épicerie africaine et exotique à Toulouse, commande sur WhatsApp et service de transfert d'argent.",
   "telephone": "+33650346829",
   "address": {"@type": "PostalAddress","streetAddress": "151 Avenue de Muret","addressLocality": "Toulouse","postalCode": "31300","addressCountry": "FR"},
@@ -36,8 +40,8 @@
 
 <style>
 :root{
-  --green:#1E7B3C; --green-d:#155C2C; --green-l:#E9F5EC;
-  --orange:#F28C28; --red:#D93B30;
+  --green:#4D591E; --green-d:#3A4416; --green-l:#F2F4E3; --olive:#959B26; --brown:#B87219; --navy:#1E3557;
+  --orange:#E8873A; --red:#D93B30;
   --text:#1F2328; --muted:#6B7280; --line:#E5E7EB; --bg:#F6F7F8; --white:#fff;
   --wa:#25D366;
   --radius:10px;
@@ -61,8 +65,12 @@ img{max-width:100%;display:block}
 
 /* header */
 header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.hdr{display:flex;align-items:center;gap:24px;padding:14px 0}
+.hdr{display:flex;align-items:center;gap:24px;padding:8px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;color:var(--green);white-space:nowrap}
+.logo img{height:84px;width:auto;display:block}
+@media(max-width:680px){.logo img{height:58px}}
+.foot-logo{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block}
+.foot-logo img{height:90px;width:auto;display:block}
 .logo .mark{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px}
 .logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);line-height:1;margin-top:2px}
 .search{flex:1;display:flex;border:2px solid var(--green);border-radius:8px;overflow:hidden;max-width:640px}
@@ -98,9 +106,9 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .slide p{margin:12px 0 22px;max-width:460px;opacity:.92}
 .slide .deco{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08)}
 .slide .deco::after{content:"";position:absolute;inset:50px;border-radius:50%;background:rgba(255,255,255,.08)}
-.s1{background:linear-gradient(110deg,#1E7B3C 0%,#2E9650 100%)}
-.s2{background:linear-gradient(110deg,#B8561A 0%,#E07B2A 100%)}
-.s3{background:linear-gradient(110deg,#174E73 0%,#2470A0 100%)}
+.s1{background:linear-gradient(110deg,#4D591E 0%,#7C8524 100%)}
+.s2{background:linear-gradient(110deg,#A3620F 0%,#E8873A 100%)}
+.s3{background:linear-gradient(110deg,#1E3557 0%,#2E5482 100%)}
 .dots{position:absolute;left:48px;bottom:20px;display:flex;gap:8px;z-index:2}
 .dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.5);transition:width .3s}
 .dots button.on{width:26px;background:#fff}
@@ -108,7 +116,7 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .sb{border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;justify-content:center;min-height:162px}
 .sb h3{font-size:19px;line-height:1.25}
 .sb p{font-size:13.5px;margin:6px 0 12px;color:var(--muted)}
-.sb.a{background:#FFF4E6}.sb.a h3{color:#B8561A}
+.sb.a{background:#FDF1E4}.sb.a h3{color:var(--brown)}
 .sb.b{background:var(--green-l)}.sb.b h3{color:var(--green-d)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:14px;transition:background .2s,transform .1s}
 .btn:active{transform:scale(.98)}
@@ -160,7 +168,7 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .pcat{font-size:12px;color:var(--muted)}
 .pname{font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer;min-height:38px}
 .pname:hover{color:var(--green)}
-.price{font-size:18px;font-weight:700;color:var(--green)}
+.price{font-size:18px;font-weight:700;color:var(--brown)}
 .price small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:4px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;width:max-content}
 .qty button{width:34px;height:34px;font-size:18px;color:var(--muted)}
@@ -237,7 +245,7 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .seo{font-size:14px;color:var(--muted);max-width:900px}
 .seo h2{color:var(--text);font-size:18px;margin-bottom:8px}
 
-footer{background:#16241B;color:#C9D1CC;margin-top:40px;font-size:14px}
+footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 0 30px}
 .foot h4{color:#fff;font-size:15px;margin-bottom:12px}
 .foot a{display:block;padding:3px 0}
@@ -335,13 +343,13 @@ footer{background:#16241B;color:#C9D1CC;margin-top:40px;font-size:14px}
 <header class="main">
   <div class="container hdr">
     <button class="burger" id="burger" aria-label="Menu">☰</button>
-    <a href="#" class="logo" data-home><span class="mark">F</span><span>Fouta<small>Épicerie africaine & exotique</small></span></a>
+    <a href="#" class="logo" data-home aria-label="Fouta Exotic – accueil"><img src="images/logo-fouta-exotic.png" alt="Fouta Exotic – Voyage aux pays des saveurs" width="133" height="84"></a>
     <form class="search" id="searchForm">
       <input id="q" type="search" placeholder="Rechercher un produit : attiéké, thiof, igname…" autocomplete="off">
       <button type="submit" aria-label="Rechercher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     </form>
     <div class="hdr-actions">
-      <a class="hdr-wa" data-wa="Bonjour Fouta, j'ai une question." target="_blank" rel="noopener">
+      <a class="hdr-wa" data-wa="Bonjour Fouta Exotic, j'ai une question." target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span>
         <span>Commande WhatsApp<b>06 50 34 68 29</b></span>
       </a>
@@ -361,7 +369,7 @@ footer{background:#16241B;color:#C9D1CC;margin-top:40px;font-size:14px}
 <!-- Avis clients -->
 <section class="reviews" id="avis">
   <div class="container rv-head">
-    <div><h2>Ce que disent nos clients</h2><p>Les avis de nos clients sur Fouta.</p></div>
+    <div><h2>Ce que disent nos clients</h2><p>Les avis de nos clients sur Fouta Exotic.</p></div>
     <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fouta+%C3%A9picerie+exotique+africaine+151+Av.+de+Muret+Toulouse">Voir nos avis Google</a>
   </div>
   <div class="rv-viewport"><div class="rv-track" id="rvTrack"></div></div>
@@ -400,37 +408,37 @@ footer{background:#16241B;color:#C9D1CC;margin-top:40px;font-size:14px}
     <div class="info">
       <div class="box">
         <h3>Adresse & contact</h3>
-        <p>Fouta – Épicerie africaine & exotique<br>151 Avenue de Muret<br>31300 Toulouse</p>
+        <p><b>Fouta Exotic</b><br>Épicerie africaine & exotique<br>151 Avenue de Muret<br>31300 Toulouse</p>
         <p style="margin:10px 0"><a href="tel:+33650346829" class="link">06 50 34 68 29</a></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-wa" data-wa="Bonjour Fouta" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-wa" data-wa="Bonjour Fouta Exotic" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=151+Avenue+de+Muret+31300+Toulouse">Itinéraire</a>
         </div>
       </div>
       <div class="box"><h3>Horaires d'ouverture</h3><div class="hours" id="hours"></div></div>
-      <div class="map"><iframe loading="lazy" title="Plan d'accès Fouta" src="https://www.google.com/maps?q=151+Avenue+de+Muret,+31300+Toulouse&output=embed"></iframe></div>
+      <div class="map"><iframe loading="lazy" title="Plan d'accès Fouta Exotic" src="https://www.google.com/maps?q=151+Avenue+de+Muret,+31300+Toulouse&output=embed"></iframe></div>
     </div>
   </div>
 </section>
 
 <section class="block">
   <div class="container seo">
-    <h2>Votre épicerie africaine et exotique à Toulouse</h2>
-    <p>Fouta vous propose les produits d'Afrique de l'Ouest, d'Afrique centrale et des Antilles : gombo, igname, manioc, banane plantain, piment antillais, feuilles de manioc et de patate, pondou, poissons (thiof, capitaine, tilapia, chinchard, maquereaux, poisson chat), poulet fumé, attiéké, farines de manioc, de maïs et de mil, pâte d'arachide, riz parfumé et épices. Commandez sur WhatsApp et récupérez votre commande en boutique, avenue de Muret à Toulouse. Fouta propose aussi un service de transfert d'argent.</p>
+    <h2>Fouta Exotic, votre épicerie africaine et exotique à Toulouse</h2>
+    <p>Fouta Exotic vous propose les produits d'Afrique de l'Ouest, d'Afrique centrale et des Antilles : gombo, igname, manioc, banane plantain, piment antillais, feuilles de manioc et de patate, pondou, poissons (thiof, capitaine, tilapia, chinchard, maquereaux, poisson chat), poulet fumé, attiéké, farines de manioc, de maïs et de mil, pâte d'arachide, riz parfumé et épices. Commandez sur WhatsApp et récupérez votre commande en boutique, avenue de Muret à Toulouse. Fouta Exotic propose aussi un service de transfert d'argent.</p>
   </div>
 </section>
 
 <footer>
   <div class="container foot">
     <div>
-      <div class="logo"><span class="mark">F</span>Fouta</div>
-      <p style="margin-top:12px">Épicerie africaine & exotique<br>151 Avenue de Muret, 31300 Toulouse<br>06 50 34 68 29</p>
+      <span class="foot-logo"><img src="images/logo-fouta-exotic.png" alt="Fouta Exotic" loading="lazy"></span>
+      <p style="margin-top:12px">Voyage aux pays des saveurs<br>Épicerie africaine & exotique<br>151 Avenue de Muret, 31300 Toulouse<br>06 50 34 68 29</p>
     </div>
     <div><h4>Rayons</h4><div id="footCats"></div></div>
-    <div><h4>Services</h4><a href="#transfert" data-go="transfert">Transfert d'argent</a><a data-wa="Bonjour Fouta, je voudrais commander." target="_blank" rel="noopener">Commande WhatsApp</a><a href="#avis" data-go="avis">Avis clients</a><a href="#contact" data-go="contact">Horaires & accès</a></div>
+    <div><h4>Services</h4><a href="#transfert" data-go="transfert">Transfert d'argent</a><a data-wa="Bonjour Fouta Exotic, je voudrais commander." target="_blank" rel="noopener">Commande WhatsApp</a><a href="#avis" data-go="avis">Avis clients</a><a href="#contact" data-go="contact">Horaires & accès</a></div>
     <div><h4>Comment commander ?</h4><p>1. Choisissez vos produits<br>2. Cliquez sur « Acheter maintenant » ou validez le panier<br>3. Envoyez le message WhatsApp<br>4. Nous confirmons votre commande</p></div>
   </div>
-  <div class="container copy"><span>© <span id="yr"></span> Fouta · Toulouse</span><span>Site réalisé par <a href="https://rougatech.com" target="_blank" rel="noopener" style="color:#fff">RougaTech</a></span></div>
+  <div class="container copy"><span>© <span id="yr"></span> Fouta Exotic · Toulouse</span><span>Site réalisé par <a href="https://rougatech.com" target="_blank" rel="noopener" style="color:#fff">RougaTech</a></span></div>
 </footer>
 
 <!-- Quick view -->
@@ -450,7 +458,7 @@ footer{background:#16241B;color:#C9D1CC;margin-top:40px;font-size:14px}
   </div>
 </aside>
 
-<a class="fwa" data-wa="Bonjour Fouta" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></a>
+<a class="fwa" data-wa="Bonjour Fouta Exotic" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -516,11 +524,11 @@ const bindWa=()=>$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 $('#yr').textContent=new Date().getFullYear();
 
 /* --- image helper: photo si elle existe, sinon initiale --- */
-const pic=(p,cls='')=>`<div class="ph"><span>${p.name[0]}</span></div><img src="images/produits/${p.img}.jpg" alt="${p.name} ${p.unit} – Fouta épicerie africaine Toulouse" loading="lazy" onerror="this.remove()">`;
+const pic=(p,cls='')=>`<div class="ph"><span>${p.name[0]}</span></div><img src="images/produits/${p.img}.jpg" alt="${p.name} ${p.unit} – Fouta Exotic épicerie africaine Toulouse" loading="lazy" onerror="this.remove()">`;
 
 /* --- message WhatsApp "Acheter maintenant" --- */
 function buyNow(p,q){
-  const txt=`Bonjour Fouta, je souhaite acheter :\n\n• Produit : ${p.name} (${p.unit})\n• Quantité : ${q}\n• Prix unitaire : ${eur(p.price)}\n• Montant total : ${eur(p.price*q)}\n\nMerci de me confirmer la disponibilité.`;
+  const txt=`Bonjour Fouta Exotic, je souhaite acheter :\n\n• Produit : ${p.name} (${p.unit})\n• Quantité : ${q}\n• Prix unitaire : ${eur(p.price)}\n• Montant total : ${eur(p.price*q)}\n\nMerci de me confirmer la disponibilité.`;
   window.open(wa(txt),'_blank');
 }
 
@@ -552,7 +560,7 @@ $('#sendCart').onclick=()=>{
   const items=Object.entries(cart);if(!items.length)return;
   const nom=$('#cName').value.trim();
   const lines=items.map(([id,q])=>{const p=PRODUCTS[id];return `• ${p.name} (${p.unit}) × ${q} = ${eur(p.price*q)}`}).join('\n');
-  const txt=`Bonjour Fouta${nom?`, je suis ${nom}`:''}. Voici ma commande :\n\n${lines}\n\nMontant total : ${eur(cartTotal())}\nMode : ${$('#cMode').value}\n\nMerci de me confirmer la disponibilité.`;
+  const txt=`Bonjour Fouta Exotic${nom?`, je suis ${nom}`:''}. Voici ma commande :\n\n${lines}\n\nMontant total : ${eur(cartTotal())}\nMode : ${$('#cMode').value}\n\nMerci de me confirmer la disponibilité.`;
   window.open(wa(txt),'_blank');
 };
 
@@ -617,14 +625,14 @@ function home(){
   $('#app').innerHTML=`
   <section class="hero"><div class="container hero-grid">
     <div class="slider" id="slider">
-      <div class="slide s1 on"><div class="deco"></div><div class="kicker">Épicerie africaine à Toulouse</div><h2>Les produits du pays, près de chez vous</h2><p>Igname, manioc, gombo, plantain, attiéké, farines et épices.</p><div><a class="btn btn-white" href="#c=frais">Voir les produits frais</a></div></div>
+      <div class="slide s1 on"><div class="deco"></div><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Les produits du pays, près de chez vous</h2><p>Igname, manioc, gombo, plantain, attiéké, farines et épices.</p><div><a class="btn btn-white" href="#c=frais">Voir les produits frais</a></div></div>
       <div class="slide s2"><div class="deco"></div><div class="kicker">Commande simple</div><h2>Choisissez, cliquez, commandez sur WhatsApp</h2><p>Pas de compte à créer, pas de paiement en ligne. Vous réglez en boutique.</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
       <div class="slide s3"><div class="deco"></div><div class="kicker">Poissons & viandes</div><h2>Thiof, capitaine, tilapia, poulet fumé</h2><p>Les incontournables pour vos plats africains et antillais.</p><div><a class="btn btn-white" href="#c=poisson">Voir les poissons</a></div></div>
       <div class="dots" id="dots"><button class="on"></button><button></button><button></button></div>
     </div>
     <div class="side-banners">
       <div class="sb a"><h3>Transfert d'argent</h3><p>Envoyez de l'argent à vos proches depuis la boutique.</p><div><a class="btn btn-green" href="#transfert" data-go="transfert">En savoir plus</a></div></div>
-      <div class="sb b"><h3>Commande sur WhatsApp</h3><p>Réponse rapide, retrait en boutique avenue de Muret.</p><div><a class="btn btn-wa" data-wa="Bonjour Fouta, je voudrais passer commande." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
+      <div class="sb b"><h3>Commande sur WhatsApp</h3><p>Réponse rapide, retrait en boutique avenue de Muret.</p><div><a class="btn btn-wa" data-wa="Bonjour Fouta Exotic, je voudrais passer commande." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
     </div>
   </div></section>
 
@@ -662,7 +670,7 @@ function list(cat,query){
     </div></div></section>`;
   const draw=()=>{
     const s=$('#sort').value, arr=[...items].sort((a,b)=>s==='up'?a.price-b.price:s==='down'?b.price-a.price:a.name.localeCompare(b.name,'fr'));
-    $('#grid').innerHTML=arr.length?arr.map(card).join(''):`<div class="empty">Aucun produit trouvé. <a class="link" data-wa="Bonjour Fouta, avez-vous : ${query||''} ?" target="_blank" rel="noopener">Demandez-nous sur WhatsApp</a></div>`;
+    $('#grid').innerHTML=arr.length?arr.map(card).join(''):`<div class="empty">Aucun produit trouvé. <a class="link" data-wa="Bonjour Fouta Exotic, avez-vous : ${query||''} ?" target="_blank" rel="noopener">Demandez-nous sur WhatsApp</a></div>`;
     bindCards($('#grid'));bindWa();
   };
   $('#sort').onchange=draw;draw();
@@ -694,7 +702,7 @@ function slider(){
 /* nav + menus */
 const navHtml=`<a class="all" href="#c=all">☰ Tous les produits</a>`+Object.entries(CATS).map(([k,c])=>`<a href="#c=${k}">${c.label}</a>`).join('')+`<a href="#transfert" data-go="transfert">Transfert d'argent</a>`;
 $('#nav').innerHTML=navHtml;
-$('#mmenu').innerHTML=`<div class="logo" style="margin-bottom:14px"><span class="mark">F</span>Fouta</div>`+navHtml.replace('☰ ','')+`<a href="#contact" data-go="contact">Horaires & accès</a>`;
+$('#mmenu').innerHTML=`<div class="logo" style="margin-bottom:14px"><img src="images/logo-fouta-exotic.png" alt="Fouta Exotic"></div>`+navHtml.replace('☰ ','')+`<a href="#contact" data-go="contact">Horaires & accès</a>`;
 $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>$('#mmenu').classList.remove('on')));
 $('#burger').onclick=()=>$('#mmenu').classList.toggle('on');
 $('#footCats').innerHTML=Object.entries(CATS).map(([k,c])=>`<a href="#c=${k}">${c.label}</a>`).join('');
@@ -712,7 +720,7 @@ $('#openTxt').textContent=(open?'Ouvert maintenant':'Fermé actuellement')+' · 
 /* transfert */
 $('#tfForm').onsubmit=e=>{e.preventDefault();const pays=$('#tfPays').value;if(!pays){toast('Choisissez un pays');return}
   const m=$('#tfMontant').value,n=$('#tfNom').value.trim();
-  window.open(wa(`Bonjour Fouta${n?`, je suis ${n}`:''}.\nJe souhaite faire un transfert d'argent.\n\n• Pays de destination : ${pays}${m?`\n• Montant : ${eur(+m)}`:''}\n\nPouvez-vous m'indiquer les frais, le délai et les documents à apporter ? Merci.`),'_blank')};
+  window.open(wa(`Bonjour Fouta Exotic${n?`, je suis ${n}`:''}.\nJe souhaite faire un transfert d'argent.\n\n• Pays de destination : ${pays}${m?`\n• Montant : ${eur(+m)}`:''}\n\nPouvez-vous m'indiquer les frais, le délai et les documents à apporter ? Merci.`),'_blank')};
 
 
 /* =========================================================
