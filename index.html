@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fouta Exotic – Épicerie africaine et exotique à Toulouse | Commande WhatsApp & transfert d'argent</title>
 <meta name="description" content="Fouta Exotic, épicerie africaine et exotique à Toulouse (151 Av. de Muret) : gombo, igname, manioc, attiéké, thiof, tilapia, poulet fumé, farines, épices. Commandez sur WhatsApp. Service de transfert d'argent.">
-<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
+<meta name="keywords" content="épicerie africaine Toulouse, thiacry Toulouse, gari Toulouse, foufou Toulouse, riz étuvé Toulouse, sauce graine Toulouse, noix de palme Toulouse, niébé Toulouse, épicerie exotique Toulouse, produits africains Toulouse, attiéké Toulouse, igname, manioc, thiof, gombo, poulet fumé, transfert d'argent Toulouse">
 <meta name="theme-color" content="#4D591E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fouta Exotic – Voyage aux pays des saveurs">
@@ -492,6 +492,7 @@ const PRODUCTS_RAW = [
   ["Poulet fumé","viande","la pièce",9.90,"poulet-fume"],
   ["Peau de bœuf","viande","1 kg",7.50,"peau-boeuf"],
   ["Riz long étuvé Riz du Monde","epicerie","1 kg",2.50,"riz-long-etuve","Riz long étuvé de qualité supérieure, Easy Cook : ne colle pas. Paquet de 1 kg."],
+  ["Sauce graine Ghana Fresh (crème de noix de palme)","epicerie","boîte",3.50,"sauce-graine-ghana-fresh","Concentré de crème de noix de palme (palmnut cream), qualité premium. La base de la sauce graine."],
   ["Attiéké","epicerie","1 kg",4.50,"attieke"],
   ["Épices","epicerie","sachet",2.00,"epices"],
   ["Riz parfumé","epicerie","5 kg",12.90,"riz-parfume"],
@@ -522,7 +523,7 @@ const CATS = {
 
 /* ========================================================= */
 /* Produits qui ont déjà une photo dans images/produits/ (affichés en premier) */
-const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve"];
+const PHOTOS = ["thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh"];
 const PRODUCTS = PRODUCTS_RAW.map(([name,cat,unit,price,img,desc],i)=>({id:i,name,cat,unit,price,img,desc:desc||"",photo:PHOTOS.includes(img)?1:0}));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});

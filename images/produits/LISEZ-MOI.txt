@@ -9,3 +9,4 @@ Sans photo, une vignette colorée s'affiche automatiquement.
 thiacry-mil, thiere-lalo-mil, gari-blanc (déjà ajoutées)
 haricots-blancs, niebe (déjà ajoutées)
 riz-long-etuve, farine-mais, farine-manioc (déjà ajoutées)
+sauce-graine-ghana-fresh (déjà ajoutée)
