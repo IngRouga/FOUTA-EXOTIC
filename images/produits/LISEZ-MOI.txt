@@ -1,15 +1,6 @@
-Déposez ici les photos des produits (format .jpg), avec exactement ces noms :
-gombo, gingembre, plantain, piment-antillais, manioc, igname, jakatou,
-feuille-patate, feuille-manioc, pondou, tilapia, thiof, capitaine, chinchard,
-maquereaux, poisson-chat, cuisse-poulet, poulet-fume, peau-boeuf, attieke,
-epices, riz-parfume, mayonnaise-bama, pate-arachide, arachide, nido, quaker,
-farine-manioc, farine-mais, fecule, farine-mil
-Exemple : images/produits/gombo.jpg
-Sans photo, une vignette colorée s'affiche automatiquement.
-thiacry-mil, thiere-lalo-mil, gari-blanc (déjà ajoutées)
-haricots-blancs, niebe (déjà ajoutées)
-riz-long-etuve, farine-mais, farine-manioc (déjà ajoutées)
-sauce-graine-ghana-fresh (déjà ajoutée)
-pate-piment-antillais, pate-arachide, the-starling-menthe, nido (déjà ajoutées)
-attieke, mayonnaise-bama (déjà ajoutées)
-pate-arachide-exo (déjà ajoutée)
+Photos des produits : format WebP 500 x 500 px, fond blanc, nom = 5e champ du produit dans PRODUCTS_RAW (index.html).
+Exemple : images/produits/gombo.webp
+Pour afficher un produit, ajoutez sa photo puis son nom de fichier (sans extension) dans la liste PHOTOS (index.html).
+Photos en ligne : attieke, farine-mais, farine-manioc, gari-blanc, haricots-blancs, mayonnaise-bama, nido, niebe,
+pate-arachide, pate-arachide-exo, pate-piment-antillais, riz-long-etuve, sauce-graine-ghana-fresh,
+the-starling-menthe, thiacry-mil, thiere-lalo-mil
