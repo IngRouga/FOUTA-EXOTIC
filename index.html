@@ -330,6 +330,12 @@ footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
 .mmenu{position:fixed;inset:0 20% 0 0;visibility:hidden;background:#fff;z-index:102;transform:translateX(-100%);transition:transform .3s;padding:20px;overflow:auto}
 .mmenu.on{transform:none;visibility:visible;box-shadow:10px 0 30px rgba(0,0,0,.15)}
 .mmenu a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);font-weight:500}
+.mm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.mm-close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:26px;line-height:1;display:grid;place-items:center;color:var(--text)}
+.mm-close:hover{background:var(--bg)}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:101;opacity:0;visibility:hidden;transition:opacity .3s}
+.mbg.on{opacity:1;visibility:visible}
+body.no-scroll{overflow:hidden}
 
 @media(max-width:1100px){.row{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){
@@ -397,7 +403,8 @@ footer{background:#1E3557;color:#C9D1CC;margin-top:40px;font-size:14px}
   <nav class="nav"><div class="container" id="nav"></div></nav>
 </header>
 
-<nav class="mmenu" id="mmenu"></nav>
+<div class="mbg" id="mbg"></div>
+<nav class="mmenu" id="mmenu" aria-label="Menu" aria-hidden="true"></nav>
 
 <main id="app"></main>
 
@@ -679,7 +686,7 @@ function quickView(p){
 }
 const closeQV=()=>$('#ov').classList.remove('on');
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeQV()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeQV();closeCart();$('#mmenu').classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeQV();closeCart();if(typeof closeMenu==='function')closeMenu()}});
 
 /* --- vues --- */
 const count=c=>PRODUCTS.filter(p=>p.cat===c).length;
@@ -741,7 +748,7 @@ function route(){
   else home();
 }
 addEventListener('hashchange',route);
-function bindGo(){$$('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.go;const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'smooth'});$('#mmenu').classList.remove('on')})}
+function bindGo(){$$('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.go;const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'smooth'});closeMenu()})}
 $('[data-home]').onclick=e=>{e.preventDefault();history.pushState('', '', location.pathname);route();scrollTo({top:0})};
 $('#searchForm').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();location.hash=v?'q='+encodeURIComponent(v):''};
 
@@ -759,9 +766,12 @@ function slider(){
 /* nav + menus */
 const navHtml=`<a class="all" href="#c=all">☰ Tous les produits</a>`+Object.entries(CATS).map(([k,c])=>`<a href="#c=${k}">${c.label}</a>`).join('')+`<a href="#transfert" data-go="transfert">Transfert d'argent</a>`;
 $('#nav').innerHTML=navHtml;
-$('#mmenu').innerHTML=`<div class="logo" style="margin-bottom:14px"><img src="images/logo-fouta-exotic.webp" alt="Fouta Exotic" width="133" height="84" loading="lazy"></div>`+navHtml.replace('☰ ','')+`<a href="#contact" data-go="contact">Horaires & accès</a>`;
-$$('#mmenu a').forEach(a=>a.addEventListener('click',()=>$('#mmenu').classList.remove('on')));
-$('#burger').onclick=()=>$('#mmenu').classList.toggle('on');
+$('#mmenu').innerHTML=`<div class="mm-head"><div class="logo"><img src="images/logo-fouta-exotic.webp" alt="Fouta Exotic" width="133" height="84" loading="lazy"></div><button class="mm-close" id="mmClose" type="button" aria-label="Fermer le menu">×</button></div>`+navHtml.replace('☰ ','')+`<a href="#contact" data-go="contact">Horaires & accès</a>`;
+function openMenu(){$('#mmenu').classList.add('on');$('#mbg').classList.add('on');$('#mmenu').setAttribute('aria-hidden','false');document.body.classList.add('no-scroll');$('#burger').setAttribute('aria-expanded','true');setTimeout(()=>$('#mmClose').focus(),50)}
+function closeMenu(){$('#mmenu').classList.remove('on');$('#mbg').classList.remove('on');$('#mmenu').setAttribute('aria-hidden','true');document.body.classList.remove('no-scroll');$('#burger').setAttribute('aria-expanded','false')}
+$$('#mmenu a').forEach(a=>a.addEventListener('click',closeMenu));
+$('#burger').onclick=()=>$('#mmenu').classList.contains('on')?closeMenu():openMenu();
+$('#mmClose').onclick=closeMenu; $('#mbg').onclick=closeMenu;
 $('#footCats').innerHTML=Object.entries(CATS).map(([k,c])=>`<a href="#c=${k}">${c.label}</a>`).join('');
 
 /* horaires (heure de Toulouse) */
