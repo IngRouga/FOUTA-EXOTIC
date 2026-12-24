@@ -114,10 +114,8 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .slide{padding-bottom:64px!important}
 .slider{min-height:380px}
 .slide h2,.slide p,.slide .kicker{text-shadow:0 2px 12px rgba(0,0,0,.35)}
-.s1{background-image:linear-gradient(90deg,rgba(43,52,16,.92) 0%,rgba(43,52,16,.7) 45%,rgba(43,52,16,.1) 100%),url(images/boutique-rayons.webp);background-position:center,center}
-.s2{background-image:linear-gradient(90deg,rgba(110,62,8,.92) 0%,rgba(110,62,8,.7) 45%,rgba(110,62,8,.1) 100%),url(images/boutique-interieur.webp);background-position:center,center 35%}
-.s3{background-image:linear-gradient(90deg,rgba(30,53,87,.94) 0%,rgba(30,53,87,.72) 45%,rgba(30,53,87,.1) 100%),url(images/ria-transfert.webp);background-position:center,center 40%}
-@media(max-width:680px){.s1,.s2,.s3{background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7)),var(--img)}}
+.slide{background-image:linear-gradient(90deg,rgba(var(--ov),.92) 0%,rgba(var(--ov),.72) 45%,rgba(var(--ov),.12) 100%),var(--img);background-position:center,var(--pos,center)}
+@media(max-width:680px){.slide{background-image:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.72)),var(--img);background-position:center,var(--pos,center)}}
 .dots{position:absolute;left:48px;bottom:20px;display:flex;gap:8px;z-index:2}
 .dots button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.5);transition:width .3s}
 .dots button.on{width:26px;background:#fff}
@@ -689,10 +687,14 @@ function home(){
   $('#app').innerHTML=`
   <section class="hero"><div class="container hero-grid">
     <div class="slider" id="slider">
-      <div class="slide s1 on" style="--img:url(images/boutique-rayons.webp)"><div class="deco"></div><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Les produits du pays, près de chez vous</h2><p>Attiéké, gari, foufou, thiacry, sauce graine, niébé et bien plus.</p><div><a class="btn btn-white" href="#c=all">Voir tous les produits</a></div></div>
-      <div class="slide s2" style="--img:url(images/boutique-interieur.webp)"><div class="deco"></div><div class="kicker">Commande simple</div><h2>Choisissez, cliquez, commandez sur WhatsApp</h2><p>Pas de compte à créer, pas de paiement en ligne. Vous réglez en boutique.</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
-      <div class="slide s3" style="--img:url(images/ria-transfert.webp)"><div class="deco"></div><div class="kicker">Transfert d'argent</div><h2>Envoyez de l'argent avec Ria Money Transfer</h2><p>Disponible directement en boutique, 151 avenue de Muret. Renseignez-vous sur WhatsApp.</p><div><a class="btn btn-white" href="#transfert" data-go="transfert">Faire une demande</a></div></div>
-      <div class="dots" id="dots"><button class="on"></button><button></button><button></button></div>
+      <div class="slide on" style="--img:url(images/banniere-frais.webp);--ov:43,52,16;--pos:center 60%"><div class="kicker">Fouta Exotic · Voyage aux pays des saveurs</div><h2>Plantain, manioc, igname et mangues</h2><p>Fruits et tubercules frais en boutique, 151 avenue de Muret.</p><div><a class="btn btn-white" href="#c=all">Voir tous les produits</a></div></div>
+      <div class="slide" style="--img:url(images/banniere-laits-conserves.webp);--ov:110,62,8;--pos:center 55%"><div class="kicker">Épicerie</div><h2>Laits, conserves et incontournables du pays</h2><p>Peak, Bonnet Rouge, Nestlé, Quaker, sardines, corned beef…</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
+      <div class="slide" style="--img:url(images/banniere-assaisonnements.webp);--ov:30,53,87;--pos:center 40%"><div class="kicker">Assaisonnements</div><h2>Cubes Jumbo et Maggi, arôme Maggi</h2><p>Tout pour relever vos sauces. Choisissez, cliquez, commandez sur WhatsApp.</p><div><a class="btn btn-white" data-wa="Bonjour Fouta Exotic, je voudrais passer commande." target="_blank" rel="noopener">Commander sur WhatsApp</a></div></div>
+      <div class="slide" style="--img:url(images/banniere-sauce-graine.webp);--ov:110,62,8;--pos:center 45%"><div class="kicker">Sauce graine</div><h2>Ghana Fresh et Trofai</h2><p>Les concentrés de noix de palme pour une sauce graine comme au pays.</p><div><a class="btn btn-white" href="#q=graine">Voir la sauce graine</a></div></div>
+      <div class="slide" style="--img:url(images/banniere-attieke-fufu.webp);--ov:43,52,16;--pos:center 40%"><div class="kicker">Farines & féculents</div><h2>Attiéké, fufu de plantain et bien plus</h2><p>Préparation rapide pour vos plats africains.</p><div><a class="btn btn-white" href="#c=farine">Voir les farines</a></div></div>
+      <div class="slide" style="--img:url(images/banniere-the-starling.webp);--ov:30,53,87;--pos:center 45%"><div class="kicker">Boissons</div><h2>Thé Starling : menthe, bissap, tamarin</h2><p>À boire chaud ou froid.</p><div><a class="btn btn-white" href="#q=starling">Voir le thé Starling</a></div></div>
+      <div class="slide" style="--img:url(images/ria-transfert.webp);--ov:30,53,87;--pos:center 40%"><div class="kicker">Transfert d'argent</div><h2>Envoyez de l'argent avec Ria Money Transfer</h2><p>Disponible directement en boutique, 151 avenue de Muret. Renseignez-vous sur WhatsApp.</p><div><a class="btn btn-white" href="#transfert" data-go="transfert">Faire une demande</a></div></div>
+      <div class="dots" id="dots"></div>
     </div>
   </div></section>
 
@@ -746,7 +748,9 @@ $('#searchForm').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();lo
 /* slider */
 let sTimer;
 function slider(){
-  const sl=$$('.slide'),dt=$$('#dots button');let i=0;
+  const sl=$$('.slide');
+  $('#dots').innerHTML=sl.map((_,k)=>`<button aria-label="Bannière ${k+1}"${k?'':' class="on"'}></button>`).join('');
+  const dt=$$('#dots button');let i=0;
   const go=n=>{sl[i].classList.remove('on');dt[i].classList.remove('on');i=n;sl[i].classList.add('on');dt[i].classList.add('on')};
   dt.forEach((d,n)=>d.onclick=()=>{go(n);restart()});
   const restart=()=>{clearInterval(sTimer);sTimer=setInterval(()=>go((i+1)%sl.length),5000)};restart();
