@@ -188,7 +188,8 @@ header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px s
 .pname{font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer;min-height:38px;text-wrap:pretty;overflow-wrap:break-word;hyphens:none}
 .pname:hover{color:var(--green)}
 .price{font-size:19px;font-weight:700;color:var(--brown)}
-.prow{display:flex;align-items:baseline;gap:6px}
+.prow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price.np{font-size:15px;color:var(--green-d)}
 .punit{font-size:13px;color:var(--muted)}
 .price small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:4px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;width:max-content}
@@ -530,68 +531,79 @@ body.no-scroll{overflow:hidden}
    ========================================================= */
 const WHATSAPP = "33650346829";
 
-/* ⚠️ PRIX À CONFIRMER AVEC LE CLIENT : ce sont des prix provisoires.
+/* * Prix : mettez null quand le prix n'est pas encore fixé (affiche « Prix en boutique »).
    Format : [nom, catégorie, conditionnement, prix en €, nom de la photo]
    Photos : images/produits/<nom-de-la-photo>.webp (500×500) */
 const PRODUCTS_RAW = [
-  ["Gombo","frais","500 g",3.50,"gombo"],
-  ["Gingembre","frais","500 g",2.50,"gingembre"],
-  ["Banane plantain","frais","1 kg",3.20,"plantain"],
-  ["Piment antillais","frais","200 g",2.50,"piment-antillais"],
-  ["Manioc","frais","1 kg",3.00,"manioc"],
-  ["Igname","frais","1 kg",3.90,"igname"],
-  ["Jakatou","frais","500 g",3.50,"jakatou"],
-  ["Feuille de patate","feuilles","500 g",3.50,"feuille-patate"],
-  ["Feuille de manioc","feuilles","500 g",3.50,"feuille-manioc"],
-  ["Pondou","feuilles","1 kg",4.50,"pondou"],
-  ["Tilapia","poisson","carton",12.00,"tilapia","Tilapia vidé et écaillé, congelé. Vendu au carton."],
-  ["Thiof","poisson","1 kg",14.90,"thiof"],
-  ["Capitaine","poisson","1 kg",12.90,"capitaine"],
-  ["Chinchard","poisson","1 kg",5.90,"chinchard"],
-  ["Maquereaux","poisson","1 kg",6.50,"maquereaux"],
-  ["Poisson chat","poisson","1 kg",9.90,"poisson-chat"],
-  ["Cuisse de poulet","viande","1 kg",4.90,"cuisse-poulet"],
-  ["Poulet fumé","viande","la pièce",9.90,"poulet-fume"],
-  ["Peau de bœuf","viande","1 kg",7.50,"peau-boeuf"],
+  /* ---- Fruits & légumes ---- */
+  ["Mangue","frais","pièce",null,"mangue","Mangues fraîches, selon arrivage."],
+  ["Manioc","frais","1 kg",null,"manioc","Manioc frais."],
+  ["Igname","frais","1 kg",null,"igname","Igname fraîche."],
+  ["Plantain mûr","frais","1 kg",null,"plantain-mur","Banane plantain mûre, idéale pour l'alloco."],
+  ["Plantain vert","frais","1 kg",null,"plantain-vert","Banane plantain verte."],
+  ["Banane verte","frais","1 kg",null,"banane-verte"],
+  ["Gombo","frais","500 g",null,"gombo"],
+  ["Jakatou","frais","500 g",null,"jakatou","Aubergine africaine amère."],
+  ["Aubergine blanche","frais","500 g",null,"aubergine-blanche"],
+  ["Arachide fraîche","frais","500 g",null,"arachide-fraiche"],
+  ["Piment antillais","frais","200 g",null,"piment-antillais"],
+  ["Chikwangue","frais","pièce",null,"chikwangue","Bâton de manioc."],
+  ["Oignons","frais","1 kg",null,"oignons"],
+  ["Gingembre","frais","500 g",null,"gingembre"],
+  /* ---- Épicerie : farines, conserves, épices, Maggi, sauces… ---- */
   ["Riz long étuvé","epicerie","1 kg",3.40,"riz-long-etuve","Riz du Monde. Riz long étuvé de qualité supérieure, Easy Cook : ne colle pas. Paquet de 1 kg."],
   ["Sauce graine Ghana Fresh","epicerie","boîte",3.50,"sauce-graine-ghana-fresh","Concentré de crème de noix de palme (palmnut cream), qualité premium. La base de la sauce graine."],
   ["Petit cola","epicerie","1 kg",10.00,"petit-cola","Noix de petit cola, origine Côte d'Ivoire. Sachet de 1 kg."],
   ["Attiéké Marguerite","epicerie","500 g",4.50,"attieke","Couscous de manioc, saveur typique de l'Afrique, préparation rapide. Boîte de 500 g."],
-  ["Épices","epicerie","sachet",2.00,"epices"],
-  ["Riz parfumé","epicerie","5 kg",12.90,"riz-parfume"],
+  ["Épices","epicerie","sachet",null,"epices"],
+  ["Riz parfumé","epicerie","5 kg",null,"riz-parfume"],
   ["Mayonnaise Bama au citron","epicerie","887 ml",4.20,"mayonnaise-bama","Real mayonnaise with a dash of lemon. Pot de 887 ml (30 fl. oz)."],
   ["Pâte d'arachide Dakatine","epicerie","boîte",4.50,"pate-arachide","Pâte d'arachide l'Originale, depuis 1952. Source de protéines, sans sucres ajoutés. Pour le mafé et la sauce arachide."],
   ["Pâte d'arachide EXO 500 g","epicerie","500 g",4.00,"pate-arachide-exo","Pâte d'arachide (peanut butter) The YE's Corp, fabriquée en France. Pot de 500 g. Pour le mafé et la sauce arachide."],
   ["Pâte d'arachide EXO 2,5 kg","epicerie","2,5 kg",14.00,"pate-arachide-exo-2-5kg","Pâte d'arachide (peanut butter) The YE's Corp, seau de 2,5 kg. Idéal pour les familles et les grandes préparations."],
   ["Pâte d'arachide EXO 5 kg","epicerie","5 kg",25.00,"pate-arachide-exo-5kg","Pâte d'arachide (peanut butter) The YE's Corp, seau de 5 kg. Format économique pour les grandes quantités."],
-  ["Arachide","epicerie","500 g",3.00,"arachide"],
+  ["Arachide","epicerie","500 g",null,"arachide"],
   ["Lait en poudre Nido","epicerie","900 g",6.90,"nido","Nestlé. Lait entier en poudre instantané. Boîte de 900 g."],
   ["Pâte de piment antillais","epicerie","150 g",4.20,"pate-piment-antillais","Pâte de piment antillais pimentée. Ingrédients : piment antillais, sel, huile. Pot de 150 g."],
   ["Thé Starling vert menthe","epicerie","pot",4.50,"the-starling-menthe","Boisson instantanée saveur thé vert menthe naturel, à boire chaud ou froid. Permet d'obtenir 4 litres de boisson."],
-  ["Quaker","epicerie","500 g",3.20,"quaker"],
-  ["Thiacry de mil Magik","farine","400 g",3.50,"thiacry-mil","Graines de mil. Origine Sénégal. Cuire à la vapeur 20 à 25 minutes."],
-  ["Thière Lalo de mil Magik","farine","500 g",4.00,"thiere-lalo-mil","80 % mil, 20 % grains de baobab. Origine Sénégal. Cuire à la vapeur 25 minutes."],
-  ["Gari blanc","farine","1 kg",3.50,"gari-blanc","100 % manioc, sans additif ni conservateur. Idéal pour accompagner vos sauces (légumes, gombo, viande, poisson). Emballé au Bénin."],
-  ["Farine de maïs P.A.N","farine","1 kg",3.80,"farine-mais","Farine de maïs jaune précuite, sans gluten, sans OGM. Paquet de 1 kg."],
-  ["Foufou (farine de manioc)","farine","1 kg",3.80,"farine-manioc","Farine de manioc, origine Cameroun. Faire bouillir de l'eau, verser progressivement la farine en remuant jusqu'à obtenir une pâte homogène. Sachet de 1 kg."],
-  ["Haricots blancs Tersol","legumes","1 kg",2.90,"haricots-blancs","Légumes secs, sachet de 1 kg."],
-  ["Niébé Tersol","legumes","1 kg",3.20,"niebe","Haricots cornille (à œil noir), légumes secs, sachet de 1 kg. Pour le thiébou niébé, les beignets (accara) et les ragoûts."],
-  ["Fécule de pomme de terre","farine","1 kg",3.90,"fecule"],
-  ["Farine de mil","farine","1 kg",3.90,"farine-mil"]
+  ["Quaker","epicerie","500 g",null,"quaker"],
+  ["Thiacry de mil Magik","epicerie","400 g",3.50,"thiacry-mil","Graines de mil. Origine Sénégal. Cuire à la vapeur 20 à 25 minutes."],
+  ["Thière Lalo de mil Magik","epicerie","500 g",4.00,"thiere-lalo-mil","80 % mil, 20 % grains de baobab. Origine Sénégal. Cuire à la vapeur 25 minutes."],
+  ["Gari blanc","epicerie","1 kg",3.50,"gari-blanc","100 % manioc, sans additif ni conservateur. Idéal pour accompagner vos sauces (légumes, gombo, viande, poisson). Emballé au Bénin."],
+  ["Farine de maïs P.A.N","epicerie","1 kg",3.80,"farine-mais","Farine de maïs jaune précuite, sans gluten, sans OGM. Paquet de 1 kg."],
+  ["Foufou (farine de manioc)","epicerie","1 kg",3.80,"farine-manioc","Farine de manioc, origine Cameroun. Faire bouillir de l'eau, verser progressivement la farine en remuant jusqu'à obtenir une pâte homogène. Sachet de 1 kg."],
+  ["Haricots blancs Tersol","epicerie","1 kg",2.90,"haricots-blancs","Légumes secs, sachet de 1 kg."],
+  ["Niébé Tersol","epicerie","1 kg",3.20,"niebe","Haricots cornille (à œil noir), légumes secs, sachet de 1 kg. Pour le thiébou niébé, les beignets (accara) et les ragoûts."],
+  ["Fécule de pomme de terre","epicerie","1 kg",null,"fecule"],
+  ["Farine de mil","epicerie","1 kg",null,"farine-mil"],
+  /* ---- Surgelés : poissons, feuilles, attiéké… ---- */
+  ["Tilapia","surgeles","carton",12.00,"tilapia","Tilapia vidé et écaillé, congelé. Vendu au carton."],
+  ["Capitaine du Sénégal","surgeles","1 kg",null,"capitaine","Poisson capitaine du Sénégal, surgelé."],
+  ["Barracuda","surgeles","1 kg",null,"barracuda","Barracuda surgelé."],
+  ["Dorade","surgeles","1 kg",null,"dorade","Dorade surgelée."],
+  ["Chinchard","surgeles","1 kg",null,"chinchard","Chinchard surgelé."],
+  ["Maquereaux","surgeles","1 kg",null,"maquereaux","Maquereaux surgelés."],
+  ["Attiéké surgelé","surgeles","sachet",null,"attieke-surgele","Attiéké frais surgelé."],
+  ["Ndolé","surgeles","sachet",null,"ndole","Feuilles de ndolé surgelées."],
+  ["Feuille de patate","surgeles","sachet",null,"feuille-patate","Feuilles de patate surgelées."],
+  ["Feuille de manioc","surgeles","sachet",null,"feuille-manioc","Feuilles de manioc surgelées."],
+  ["Feuille d'oseille","surgeles","sachet",null,"feuille-oseille","Feuilles d'oseille (bissap) surgelées."],
+  ["Pondou","surgeles","sachet",null,"pondou"],
+  ["Thiof","surgeles","1 kg",null,"thiof"],
+  ["Poisson chat","surgeles","1 kg",null,"poisson-chat"],
+  ["Cuisse de poulet","surgeles","1 kg",null,"cuisse-poulet"],
+  ["Poulet fumé","surgeles","pièce",null,"poulet-fume"],
+  ["Peau de bœuf","surgeles","1 kg",null,"peau-boeuf"]
 ];
 const CATS = {
-  frais:   {label:"Fruits & légumes", icon:'<path d="M12 3c2 3 2 5 0 8M7 9c-3 1-4 5-2 9s7 4 7 4 5 0 7-4-1-8-4-9c-2-.6-3 .4-3 .4s-1-1-3-.4z"/>'},
-  feuilles:{label:"Feuilles", icon:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>'},
-  poisson: {label:"Poissons", icon:'<path d="M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2z"/><circle cx="8" cy="11" r="1"/>'},
-  viande:  {label:"Viandes & volailles", icon:'<path d="M15 4a5 5 0 015 5c0 4-5 6-8 6l-5 5-3-3 5-5c0-3 2-8 6-8z"/>'},
-  epicerie:{label:"Épicerie", icon:'<path d="M6 7h12l-1 13H7zM9 7V5a3 3 0 016 0v2"/>'},
-  legumes: {label:"Légumes secs", icon:'<ellipse cx="8" cy="9" rx="4" ry="3"/><ellipse cx="16" cy="9" rx="4" ry="3"/><ellipse cx="12" cy="16" rx="4" ry="3"/>'},
-  farine:  {label:"Farines & féculents", icon:'<path d="M7 4h10l1 4v12H6V8zM6 8h12M10 13h4"/>'}
+  frais:   {label:"Fruits & légumes"},
+  epicerie:{label:"Épicerie"},
+  surgeles:{label:"Surgelés"}
 };
 
 /* ========================================================= */
 /* Produits qui ont déjà une photo dans images/produits/ (affichés en premier) */
-const PHOTOS = ["pate-arachide-exo-2-5kg","pate-arachide-exo-5kg","petit-cola","tilapia","thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh","pate-arachide","nido","pate-piment-antillais","the-starling-menthe","attieke","mayonnaise-bama","pate-arachide-exo"];
+const PHOTOS = ["mangue","manioc","igname","plantain-mur","pate-arachide-exo-2-5kg","pate-arachide-exo-5kg","petit-cola","tilapia","thiacry-mil","thiere-lalo-mil","gari-blanc","farine-mais","farine-manioc","haricots-blancs","niebe","riz-long-etuve","sauce-graine-ghana-fresh","pate-arachide","nido","pate-piment-antillais","the-starling-menthe","attieke","mayonnaise-bama","pate-arachide-exo"];
 /* true = n'afficher que les produits qui ont une photo (les autres restent ici, masqués).
    Pour faire réapparaître un produit : ajoutez sa photo puis son nom de fichier dans PHOTOS. */
 const SHOW_ONLY_PHOTOS = true;
@@ -603,6 +615,8 @@ const PRODUCTS = PRODUCTS_RAW
 Object.keys(CATS).forEach(k=>{if(!PRODUCTS.some(p=>p.cat===k))delete CATS[k]});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const hasPrice=p=>typeof p.price==='number';
+const priceTxt=p=>hasPrice(p)?eur(p.price):'Prix en boutique';
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -617,27 +631,28 @@ const pic=(p,cls='')=>`<div class="ph"><span>${p.name[0]}</span></div><img src="
 const label=p=>p.name.includes(p.unit)?p.name:`${p.name} (${p.unit})`;
 /* --- message WhatsApp "Acheter maintenant" --- */
 function buyNow(p,q){
-  const txt=`Bonjour Fouta Exotic, je souhaite acheter :\n\n• Produit : ${label(p)}\n• Quantité : ${q}\n• Prix unitaire : ${eur(p.price)}\n• Montant total : ${eur(p.price*q)}\n\nMerci de me confirmer la disponibilité.`;
+  const txt=`Bonjour Fouta Exotic, je souhaite acheter :\n\n• Produit : ${label(p)}\n• Quantité : ${q}\n${hasPrice(p)?`• Prix unitaire : ${eur(p.price)}\n• Montant total : ${eur(p.price*q)}`:'• Prix : à me confirmer'}\n\nMerci de me confirmer la disponibilité.`;
   window.open(wa(txt),'_blank');
 }
 
 /* --- panier --- */
-let cart=ls.get('fouta-cart-v2')||{};
+let cart=ls.get('fouta-cart-v3')||{};
 Object.keys(cart).forEach(id=>{if(!PRODUCTS[id])delete cart[id]});
-const saveCart=()=>{ls.set('fouta-cart-v2',cart);updateCart()};
+const saveCart=()=>{ls.set('fouta-cart-v3',cart);updateCart()};
 function addToCart(p,q){cart[p.id]=(cart[p.id]||0)+q;saveCart();toast(`${p.name} ×${q} ajouté au panier`)}
-function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS[id].price*q,0)}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+(hasPrice(PRODUCTS[id])?PRODUCTS[id].price*q:0),0)}
+const cartHasUnpriced=()=>Object.keys(cart).some(id=>!hasPrice(PRODUCTS[id]));
 function updateCart(){
   const n=Object.values(cart).reduce((a,b)=>a+b,0);
   $('#cartCount').textContent=n;$('#cartTotal').textContent=eur(cartTotal());
   const items=Object.entries(cart);
   $('#dlist').innerHTML=items.length?items.map(([id,q])=>{const p=PRODUCTS[id];return `
     <div class="ditem"><div class="th">${p.name[0]}<img src="images/produits/${p.img}.webp" alt="" width="56" height="56" loading="lazy" onerror="this.remove()"></div>
-      <div><b>${p.name}</b><small>${p.unit} · ${eur(p.price)}</small>
+      <div><b>${p.name}</b><small>${p.unit} · ${priceTxt(p)}</small>
         <div class="qty" style="margin-top:6px"><button data-cq="${id}" data-d="-1">−</button><input value="${q}" readonly><button data-cq="${id}" data-d="1">+</button></div></div>
-      <div class="right"><b>${eur(p.price*q)}</b><button class="rm" data-rm="${id}">Retirer</button></div></div>`}).join('')
+      <div class="right"><b>${hasPrice(p)?eur(p.price*q):'À confirmer'}</b><button class="rm" data-rm="${id}">Retirer</button></div></div>`}).join('')
     :`<div class="dempty">Votre panier est vide.</div>`;
-  $('#dTotal').textContent=eur(cartTotal());
+  $('#dTotal').textContent=eur(cartTotal())+(cartHasUnpriced()?' + prix à confirmer':'');
   $('#dfoot').style.display=items.length?'grid':'none';
   $$('[data-cq]').forEach(b=>b.onclick=()=>{const id=b.dataset.cq;cart[id]+=+b.dataset.d;if(cart[id]<=0)delete cart[id];saveCart()});
   $$('[data-rm]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.rm];saveCart()});
@@ -649,8 +664,8 @@ $('#clearCart').onclick=()=>{cart={};saveCart()};
 $('#sendCart').onclick=()=>{
   const items=Object.entries(cart);if(!items.length)return;
   const nom=$('#cName').value.trim();
-  const lines=items.map(([id,q])=>{const p=PRODUCTS[id];return `• ${label(p)} × ${q} = ${eur(p.price*q)}`}).join('\n');
-  const txt=`Bonjour Fouta Exotic${nom?`, je suis ${nom}`:''}. Voici ma commande :\n\n${lines}\n\nMontant total : ${eur(cartTotal())}\nMode : ${$('#cMode').value}\n\nMerci de me confirmer la disponibilité.`;
+  const lines=items.map(([id,q])=>{const p=PRODUCTS[id];return `• ${label(p)} × ${q}${hasPrice(p)?` = ${eur(p.price*q)}`:' (prix à confirmer)'}`}).join('\n');
+  const txt=`Bonjour Fouta Exotic${nom?`, je suis ${nom}`:''}. Voici ma commande :\n\n${lines}\n\nMontant total : ${eur(cartTotal())}${cartHasUnpriced()?' (hors produits au prix à confirmer)':''}\nMode : ${$('#cMode').value}\n\nMerci de me confirmer la disponibilité.`;
   window.open(wa(txt),'_blank');
 };
 
@@ -661,7 +676,7 @@ function card(p){
     <div class="pbody">
       <div class="pcat">${CATS[p.cat].label}</div>
       <div class="pname" data-open="${p.id}">${p.name}</div>
-      <div class="prow"><span class="price">${eur(p.price)}</span><span class="punit">/ ${p.unit}</span></div>
+      <div class="prow">${hasPrice(p)?`<span class="price">${eur(p.price)}</span><span class="punit">/ ${p.unit}</span>`:`<span class="price np">Prix en boutique</span><span class="punit">· ${p.unit}</span>`}</div>
       <div class="qty"><button data-q="-1">−</button><input type="number" min="1" value="1" aria-label="Quantité"><button data-q="1">+</button></div>
       <div class="pactions">
         <button class="btn btn-wa" data-buy aria-label="Acheter ${p.name} sur WhatsApp"><span class="l-long">Acheter maintenant</span><span class="l-short">Acheter</span></button>
@@ -689,18 +704,18 @@ function quickView(p){
       <div class="pcat">${CATS[p.cat].label}</div>
       <h2>${p.name}</h2>
       <div class="pcat">Conditionnement : <b>${p.unit}</b></div>
-      <div class="price">${eur(p.price)}</div>
+      <div class="price${hasPrice(p)?'':' np'}">${priceTxt(p)}</div>
       ${p.desc?`<p class="desc">${p.desc}</p>`:''}
       <div class="stock">● Disponible en boutique (à confirmer sur WhatsApp)</div>
       <div><div class="field"><label>Quantité</label></div>
       <div class="qty"><button data-mq="-1">−</button><input id="mQty" type="number" min="1" value="1"><button data-mq="1">+</button></div></div>
-      <div class="total">Montant : <b id="mTotal">${eur(p.price)}</b></div>
+      ${hasPrice(p)?`<div class="total">Montant : <b id="mTotal">${eur(p.price)}</b></div>`:'<div class="total">Le prix vous sera confirmé sur WhatsApp.</div>'}
       <button class="btn btn-wa" id="mBuy">Acheter maintenant sur WhatsApp</button>
       <button class="btn btn-outline" id="mAdd">Ajouter au panier</button>
     </div>`;
-  const inp=$('#mQty'),q=()=>Math.max(1,parseInt(inp.value)||1),upd=()=>{inp.value=q();$('#mTotal').textContent=eur(p.price*q())};
+  const inp=$('#mQty'),q=()=>Math.max(1,parseInt(inp.value)||1),upd=()=>{inp.value=q();if(hasPrice(p))$('#mTotal').textContent=eur(p.price*q())};
   $$('[data-mq]').forEach(b=>b.onclick=()=>{inp.value=q()+ +b.dataset.mq;upd()});
-  inp.oninput=()=>$('#mTotal').textContent=eur(p.price*q());inp.onchange=upd;
+  inp.oninput=()=>{if(hasPrice(p))$('#mTotal').textContent=eur(p.price*q())};inp.onchange=upd;
   $('#mBuy').onclick=()=>buyNow(p,q());
   $('#mAdd').onclick=()=>{addToCart(p,q());closeQV()};
   $('#mClose').onclick=closeQV;
@@ -720,7 +735,7 @@ function home(){
       <div class="slide" style="--img:url(images/banniere-laits-conserves.webp);--ov:110,62,8;--pos:center 55%"><div class="kicker">Épicerie</div><h2>Laits, conserves et incontournables du pays</h2><p>Peak, Bonnet Rouge, Nestlé, Quaker, sardines, corned beef…</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
       <div class="slide" style="--img:url(images/banniere-assaisonnements.webp);--ov:30,53,87;--pos:center 40%"><div class="kicker">Assaisonnements</div><h2>Cubes Jumbo et Maggi, arôme Maggi</h2><p>Tout pour relever vos sauces. Choisissez, cliquez, commandez sur WhatsApp.</p><div><a class="btn btn-white" data-wa="Bonjour Fouta Exotic, je voudrais passer commande." target="_blank" rel="noopener">Commander sur WhatsApp</a></div></div>
       <div class="slide" style="--img:url(images/banniere-sauce-graine.webp);--ov:110,62,8;--pos:center 45%"><div class="kicker">Sauce graine</div><h2>Ghana Fresh et Trofai</h2><p>Les concentrés de noix de palme pour une sauce graine comme au pays.</p><div><a class="btn btn-white" href="#q=graine">Voir la sauce graine</a></div></div>
-      <div class="slide" style="--img:url(images/banniere-attieke-fufu.webp);--ov:43,52,16;--pos:center 40%"><div class="kicker">Farines & féculents</div><h2>Attiéké, fufu de plantain et bien plus</h2><p>Préparation rapide pour vos plats africains.</p><div><a class="btn btn-white" href="#c=farine">Voir les farines</a></div></div>
+      <div class="slide" style="--img:url(images/banniere-attieke-fufu.webp);--ov:43,52,16;--pos:center 40%"><div class="kicker">Épicerie</div><h2>Attiéké, fufu de plantain et bien plus</h2><p>Préparation rapide pour vos plats africains.</p><div><a class="btn btn-white" href="#c=epicerie">Voir l'épicerie</a></div></div>
       <div class="slide" style="--img:url(images/banniere-the-starling.webp);--ov:30,53,87;--pos:center 45%"><div class="kicker">Boissons</div><h2>Thé Starling : menthe, bissap, tamarin</h2><p>À boire chaud ou froid.</p><div><a class="btn btn-white" href="#q=starling">Voir le thé Starling</a></div></div>
       <div class="slide" style="--img:url(images/ria-transfert.webp);--ov:30,53,87;--pos:center 40%"><div class="kicker">Transfert d'argent</div><h2>Envoyez de l'argent avec Ria Money Transfer</h2><p>Disponible directement en boutique, 151 avenue de Muret. Renseignez-vous sur WhatsApp.</p><div><a class="btn btn-white" href="#transfert" data-go="transfert">Faire une demande</a></div></div>
       <div class="dots" id="dots"></div>
@@ -764,7 +779,7 @@ function list(cat,query){
       <div><div class="grid" id="grid"></div></div>
     </div></div></section>`;
   const draw=()=>{
-    const s=$('#sort').value, arr=[...items].sort((a,b)=>s==='reco'?(b.photo-a.photo)||(a.id-b.id):s==='up'?a.price-b.price:s==='down'?b.price-a.price:a.name.localeCompare(b.name,'fr'));
+    const s=$('#sort').value, arr=[...items].sort((a,b)=>s==='reco'?(b.photo-a.photo)||(a.id-b.id):s==='up'?(a.price??1e9)-(b.price??1e9):s==='down'?(b.price??-1)-(a.price??-1):a.name.localeCompare(b.name,'fr'));
     $('#grid').innerHTML=arr.length?arr.map(card).join(''):`<div class="empty">Aucun produit trouvé. <a class="link" data-wa="Bonjour Fouta Exotic, avez-vous : ${query||''} ?" target="_blank" rel="noopener">Demandez-nous sur WhatsApp</a></div>`;
     bindCards($('#grid'));bindWa();
   };
