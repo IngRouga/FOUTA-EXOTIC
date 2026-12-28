@@ -32,9 +32,9 @@
   "geo": {"@type": "GeoCoordinates","latitude": 43.5860093,"longitude": 1.4288035},
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens": "10:00","closes": "13:00"},
-    {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens": "14:00","closes": "19:00"},
+    {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens": "14:00","closes": "19:30"},
     {"@type": "OpeningHoursSpecification","dayOfWeek": "Saturday","opens": "10:00","closes": "19:00"},
-    {"@type": "OpeningHoursSpecification","dayOfWeek": "Sunday","opens": "12:00","closes": "16:00"}
+    {"@type": "OpeningHoursSpecification","dayOfWeek": "Sunday","opens": "11:00","closes": "16:00"}
   ]
 }
 </script>
@@ -825,11 +825,12 @@ $('#mmClose').onclick=closeMenu; $('#mbg').onclick=closeMenu;
 $('#footCats').innerHTML=Object.entries(CATS).map(([k,c])=>`<a href="#c=${k}">${c.label}</a>`).join('');
 
 /* horaires (heure de Toulouse) */
-const H={1:[[10,13],[14,19]],2:[[10,13],[14,19]],3:[[10,13],[14,19]],4:[[10,13],[14,19]],5:[[10,13],[14,19]],6:[[10,19]],0:[[12,16]]};
+const H={1:[[10,13],[14,19.5]],2:[[10,13],[14,19.5]],3:[[10,13],[14,19.5]],4:[[10,13],[14,19.5]],5:[[10,13],[14,19.5]],6:[[10,19]],0:[[11,16]]};
+const hh=x=>Math.floor(x)+'h'+(x%1?String(Math.round(x%1*60)).padStart(2,'0'):'');
 const D=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const pt=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const td=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(pt.weekday), now=(+pt.hour%24)+(+pt.minute)/60;
-$('#hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===td?'today':''}"><span>${D[d]}</span><span>${H[d].map(([a,b])=>`${a}h–${b}h`).join(' / ')}</span></div>`).join('');
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===td?'today':''}"><span>${D[d]}</span><span>${H[d].map(([a,b])=>`${hh(a)}–${hh(b)}`).join(' / ')}</span></div>`).join('');
 const open=H[td].some(([a,b])=>now>=a&&now<b);
 $('#openDot').classList.toggle('on',open);
 $('#openTxt').textContent=(open?'Ouvert maintenant':'Fermé actuellement')+' · 151 Av. de Muret, Toulouse';
