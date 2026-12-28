@@ -1,6 +1,6 @@
 Photos des produits : format WebP 500 x 500 px, fond blanc, nom = 5e champ du produit dans PRODUCTS_RAW (index.html).
 Exemple : images/produits/gombo.webp
 Pour afficher un produit, ajoutez sa photo puis son nom de fichier (sans extension) dans la liste PHOTOS (index.html).
-Photos en ligne : feuille-patate, mangue, manioc, igname, plantain-mur, pate-arachide-exo-2-5kg, pate-arachide-exo-5kg, petit-cola, tilapia, attieke, farine-mais, farine-manioc, gari-blanc, haricots-blancs, mayonnaise-bama, nido, niebe,
+Photos en ligne : attieke-surgele, feuille-patate, mangue, manioc, igname, plantain-mur, pate-arachide-exo-2-5kg, pate-arachide-exo-5kg, petit-cola, tilapia, attieke, farine-mais, farine-manioc, gari-blanc, haricots-blancs, mayonnaise-bama, nido, niebe,
 pate-arachide, pate-arachide-exo, pate-piment-antillais, riz-long-etuve, sauce-graine-ghana-fresh,
 the-starling-menthe, thiacry-mil, thiere-lalo-mil
